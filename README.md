@@ -16,7 +16,7 @@ HTML/CSS/JS puros, sem build: é só abrir ou hospedar.
 - [ ] Trocar `GTM-XXXXXXX` pelo ID do contêiner (2x em cada HTML)
 - [ ] Trocar `[PREENCHER-DOMINIO]` pelo domínio final
 - [x] Fotos reais da Dra. e da clínica (Drive) + logo oficial
-- [ ] Foto para o "mapa do rosto" (seção Tecnologia): um rosto em close, com autorização
+- [x] Imagem do "mapa do rosto" (gerada por IA, uso apenas ilustrativo)
 - [ ] Preencher COREN, CRBM, formas de pagamento e nº de atendimentos
 - [ ] Depoimentos reais, com autorização escrita
 - [ ] Revisão dos textos técnicos do Endolaser pela Dra.

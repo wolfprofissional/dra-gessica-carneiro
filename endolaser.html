@@ -255,11 +255,14 @@ h1 em, h2 em, h3 em{font-style:italic; color:var(--gold-dark)}
 .tech-grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(36px,6vw,90px); align-items:center}
 .face{position:relative}
 .face .ph{aspect-ratio:4/5}
-.callout{position:absolute; z-index:3; display:flex; align-items:center; gap:10px}
-.callout .dot{width:12px; height:12px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 6px rgba(184,147,90,.25)}
-.callout .line{width:44px; height:1px; background:var(--navy)}
-.callout .pill{box-shadow:0 10px 24px -12px rgba(14,24,48,.6)}
-.callout.left{flex-direction:row-reverse}
+.face-photo{aspect-ratio:4/5}
+.callout{position:absolute; z-index:3; top:var(--y); transform:translateY(-50%); display:flex; align-items:center; gap:8px; pointer-events:none}
+.callout.to-right{left:calc(var(--x) - 6px); right:3%}
+.callout.to-left{right:calc(100% - var(--x) - 6px); left:3%}
+.callout .dot{flex:none; width:12px; height:12px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 5px rgba(184,147,90,.3), 0 0 0 1px rgba(255,255,255,.8) inset}
+.callout .line{flex:1 1 auto; min-width:14px; height:1px; background:var(--navy); opacity:.75}
+.callout .pill{flex:0 1 auto; min-width:0; white-space:normal; text-align:center; line-height:1.25; box-shadow:0 10px 24px -12px rgba(14,24,48,.6)}
+@media (max-width:560px){ .callout .pill{font-size:.58rem; padding:.5em .8em; letter-spacing:.1em} .callout{gap:5px} }
 .tech-list{display:grid; gap:18px; margin-top:30px}
 .tech-item{display:grid; grid-template-columns:auto 1fr; gap:20px; padding:24px; border-radius:20px; border:1px solid var(--line); background:rgba(255,255,255,.4)}
 .tech-item .n{font-family:var(--serif); font-style:italic; font-size:2.2rem; color:var(--gold-dark); line-height:1}
