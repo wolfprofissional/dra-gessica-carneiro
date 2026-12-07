@@ -7,6 +7,8 @@
 <meta name="description" content="Estética avançada com naturalidade, tecnologia e cuidado em Lagoa Santa – MG. Endolaser, botox, harmonização facial, Lavieen, ultrassom microfocado e protocolos corporais com a Dra. Géssica Carneiro, enfermeira e biomédica.">
 <link rel="canonical" href="https://[PREENCHER-DOMINIO]/">
 <meta name="theme-color" content="#16233F">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 
 <!-- Open Graph (prévia ao compartilhar no WhatsApp/Instagram) -->
 <meta property="og:type" content="website">
@@ -187,6 +189,8 @@ h1 em, h2 em, h3 em{font-style:italic; color:var(--gold-dark)}
 .header.scrolled{border-color:var(--line); box-shadow:0 10px 30px -24px rgba(14,24,48,.5)}
 .header .wrap{display:flex; align-items:center; justify-content:space-between; gap:24px; height:76px}
 .logo{text-decoration:none; display:flex; flex-direction:column; line-height:1}
+.logo img{height:42px; width:auto}
+.logo--footer img{height:auto; width:190px}
 .logo b{font-family:var(--serif); font-style:italic; font-weight:500; font-size:1.65rem; color:var(--navy)}
 .logo span{font-size:.58rem; letter-spacing:.34em; text-transform:uppercase; color:var(--gold-dark); font-weight:700; margin-top:5px}
 .nav{display:flex; align-items:center; gap:28px}
@@ -213,6 +217,7 @@ h1 em, h2 em, h3 em{font-style:italic; color:var(--gold-dark)}
 .hero-media .ph{aspect-ratio:4/5}
 .hero-badge{position:absolute; left:-36px; bottom:56px; padding:18px 22px; display:flex; align-items:center; gap:14px; z-index:3; max-width:290px}
 .hero-badge .seal{flex:none; width:46px; height:46px; border-radius:50%; background:var(--navy); color:var(--gold-light); display:grid; place-items:center; font-family:var(--serif); font-style:italic; font-size:1.3rem}
+.hero-badge .seal img{height:26px; width:auto}
 .hero-badge strong{display:block; font-size:.92rem; color:var(--navy)}
 .hero-badge small{font-size:.74rem; color:var(--muted)}
 .hero-orbit{position:absolute; right:-60px; top:-40px; width:220px; height:220px; border:1px solid rgba(184,147,90,.45); border-radius:50%; z-index:-1}
@@ -228,6 +233,8 @@ h1 em, h2 em, h3 em{font-style:italic; color:var(--gold-dark)}
 .about-grid{display:grid; grid-template-columns:.85fr 1.15fr; gap:clamp(36px,7vw,100px); align-items:center}
 .about-media{position:relative}
 .about-media .ph{aspect-ratio:4/5}
+.about-media .about-main{aspect-ratio:4/5}
+.about-media .photo.small{position:absolute; width:46%; aspect-ratio:1; right:-28px; bottom:-36px; border:8px solid var(--cream); border-radius:22px}
 .about-media .ph.small{position:absolute; width:46%; aspect-ratio:1; right:-28px; bottom:-36px; min-height:0; border:8px solid var(--cream); border-radius:22px}
 .signature{font-family:var(--serif); font-style:italic; font-size:2rem; color:var(--navy); margin-top:24px; line-height:1}
 .signature small{display:block; font-family:var(--sans); font-style:normal; font-size:.7rem; letter-spacing:.24em; text-transform:uppercase; color:var(--gold-dark); margin-top:10px; font-weight:600}
@@ -240,7 +247,8 @@ h1 em, h2 em, h3 em{font-style:italic; color:var(--gold-dark)}
 .endo{overflow:hidden}
 .endo-grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(36px,6vw,90px); align-items:center}
 .endo-title{font-size:clamp(3.2rem,8vw,6.4rem); font-style:italic; color:#F6EFE4; margin-bottom:.15em}
-.endo .ph{aspect-ratio:1/1.05}
+.endo .ph, .endo-photo{aspect-ratio:1/1.05}
+.endo-photo img{object-position:50% 25%}
 .endo .pills{margin:26px 0 34px}
 .endo-ctas{display:flex; gap:22px; align-items:center; flex-wrap:wrap}
 .endo-bg-word{position:absolute; right:-2vw; bottom:-4vw; font-family:var(--serif); font-style:italic; font-size:22vw; line-height:1; color:rgba(214,184,135,.06); pointer-events:none; white-space:nowrap}
@@ -341,10 +349,11 @@ h1 em, h2 em, h3 em{font-style:italic; color:var(--gold-dark)}
 
 /* Clínica (grid editorial) */
 .gallery{display:grid; grid-template-columns:1.3fr 1fr 1fr; grid-template-rows:280px 280px; gap:16px; position:relative}
-.gallery .ph{min-height:0}
+.gallery .ph, .gallery .photo{min-height:0}
 .gallery .g1{grid-row:1/3}
 .gallery .g4{grid-column:2/4}
 .gallery-badge{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); padding:22px 30px; text-align:center; z-index:4}
+.gallery-badge img{width:150px; height:auto; margin:6px auto}
 .gallery-badge b{display:block; font-family:var(--serif); font-style:italic; font-size:1.7rem; color:var(--navy); font-weight:500; line-height:1.1}
 .gallery-badge span{font-size:.62rem; letter-spacing:.26em; text-transform:uppercase; color:var(--gold-dark); font-weight:700}
 
@@ -432,7 +441,7 @@ h1 em, h2 em, h3 em{font-style:italic; color:var(--gold-dark)}
   .hero-badge{left:-8px; bottom:84px}
   .authority .wrap{grid-template-columns:1fr 1fr; row-gap:28px}
   .about-media{max-width:440px; margin:0 auto 30px; width:100%}
-  .about-media .ph.small{right:-8px}
+  .about-media .ph.small, .about-media .photo.small{right:-8px}
   .gallery{grid-template-columns:1fr 1fr; grid-template-rows:220px 180px 180px}
   .gallery .g1{grid-row:auto; grid-column:1/3}
   .gallery .g4{grid-column:1/3}
@@ -467,8 +476,8 @@ h1 em, h2 em, h3 em{font-style:italic; color:var(--gold-dark)}
 </div>
 <header class="header" id="topo">
   <div class="wrap">
-    <a class="logo" href="#inicio" aria-label="Dra. Géssica Carneiro — início"><!-- TROCAR pelo logo oficial (SVG) -->
-      <b>Géssica Carneiro</b><span>Estética Avançada</span>
+    <a class="logo" href="#inicio" aria-label="Dra. Géssica Carneiro — início">
+      <img src="img/logo-wordmark.png" alt="Géssica Carneiro · Estética Avançada" width="640" height="108">
     </a>
     <nav class="nav" aria-label="Menu principal">
       <a href="#sobre">A Dra.</a>
@@ -507,7 +516,7 @@ h1 em, h2 em, h3 em{font-style:italic; color:var(--gold-dark)}
         <div class="hero-orbit" aria-hidden="true"></div>
         <div class="photo ph--arch brk"><img src="img/dra-gessica-carneiro.jpg" alt="Dra. Géssica Carneiro, enfermeira e biomédica, especialista em estética avançada em Lagoa Santa" width="864" height="1080" fetchpriority="high"></div>
         <div class="hero-badge glass">
-          <div class="seal">G</div>
+          <div class="seal"><img src="img/logo-icone-dourado.png" alt="" width="51" height="120"></div>
           <div><strong>Enfermeira &amp; Biomédica</strong><small>Especialista em estética avançada e Endolaser</small></div>
         </div>
       </div>
@@ -529,8 +538,8 @@ h1 em, h2 em, h3 em{font-style:italic; color:var(--gold-dark)}
 <section class="sec" id="sobre">
   <div class="wrap about-grid">
     <div class="about-media reveal">
-      <div class="ph brk" data-foto="Dra. Géssica atendendo / avaliando uma paciente" role="img" aria-label="Dra. Géssica em atendimento"></div>
-      <div class="ph small" data-foto="Detalhe: mãos + equipamento"></div>
+      <div class="photo brk about-main"><img src="img/dra-gessica-sobre.jpg" alt="Dra. Géssica Carneiro, enfermeira e biomédica" width="900" height="1125" loading="lazy"></div>
+      <div class="photo small"><img src="img/clinica-letreiro.jpg" alt="Letreiro dourado da clínica Géssica Carneiro Estética Avançada" width="600" height="600" loading="lazy"></div>
     </div>
     <div>
       <span class="eyebrow reveal">Quem cuida de você</span>
@@ -563,7 +572,7 @@ h1 em, h2 em, h3 em{font-style:italic; color:var(--gold-dark)}
       </div>
     </div>
     <div class="reveal d2">
-      <div class="ph ph--navy brk" data-foto="Procedimento de Endolaser em close (rosto/papada)" role="img" aria-label="Procedimento de Endolaser"></div>
+      <div class="photo brk endo-photo"><img src="img/dra-gessica-endolaser.jpg" alt="Dra. Géssica Carneiro, especialista em Endolaser em Lagoa Santa" width="1000" height="1050" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -809,13 +818,14 @@ h1 em, h2 em, h3 em{font-style:italic; color:var(--gold-dark)}
   <div class="wrap">
     <div class="sec-head">
       <div><span class="eyebrow reveal">A clínica</span><h2 class="reveal d1">Um espaço pensado para você <em>desacelerar</em>.</h2></div>
+      <p class="lead reveal d2">Mármore, luz suave e vista para a Lagoa: cada detalhe da clínica foi criado para o seu conforto.</p>
     </div>
     <div class="gallery reveal">
-      <div class="ph g1 brk" data-foto="Recepção / ambiente principal"></div>
-      <div class="ph g2" data-foto="Sala de procedimento"></div>
-      <div class="ph g3" data-foto="Equipamento (Endolaser/Lavieen)"></div>
-      <div class="ph g4" data-foto="Detalhes de decoração / fachada"></div>
-      <div class="gallery-badge glass"><span>@dragessicacarneiroestetica</span><b>Géssica Carneiro</b><span>Lagoa Santa · MG</span></div>
+      <div class="photo g1 brk"><img src="img/clinica-recepcao.jpg" alt="Recepção da clínica com mármore, painel marinho e letreiro dourado" width="900" height="1200" loading="lazy"></div>
+      <div class="photo g2"><img src="img/clinica-espera.jpg" alt="Sala de espera com jardim vertical e acesso à sala de procedimentos" width="800" height="1067" loading="lazy"></div>
+      <div class="photo g3"><img src="img/clinica-sala.jpg" alt="Sala de procedimentos com iluminação suave" width="800" height="1067" loading="lazy"></div>
+      <div class="photo g4"><img src="img/clinica-sala-lagoa-wide.jpg" alt="Sala de procedimentos com vista para a Lagoa Central de Lagoa Santa" width="1280" height="560" loading="lazy"></div>
+      <div class="gallery-badge glass"><span>@dragessicacarneiroestetica</span><img src="img/logo-wordmark.png" alt="Géssica Carneiro" width="640" height="108" loading="lazy"><span>Lagoa Santa · MG</span></div>
     </div>
   </div>
 </section>
@@ -885,7 +895,7 @@ h1 em, h2 em, h3 em{font-style:italic; color:var(--gold-dark)}
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <a class="logo" href="#inicio"><b>Géssica Carneiro</b><span>Estética Avançada</span></a>
+        <a class="logo logo--footer" href="#inicio"><img src="img/logo-creme.png" alt="Géssica Carneiro · Estética Avançada" width="480" height="235" loading="lazy"></a>
         <p class="disclaimer">Estética avançada com naturalidade, tecnologia e cuidado. Os resultados variam de pessoa para pessoa e dependem de avaliação individual.</p>
       </div>
       <div>

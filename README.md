@@ -15,7 +15,8 @@ HTML/CSS/JS puros, sem build: é só abrir ou hospedar.
 - [ ] Confirmar o número do WhatsApp (`whatsapp:` no bloco `GC_CONFIG`, nos dois HTMLs)
 - [ ] Trocar `GTM-XXXXXXX` pelo ID do contêiner (2x em cada HTML)
 - [ ] Trocar `[PREENCHER-DOMINIO]` pelo domínio final
-- [ ] Inserir as fotos reais nos espaços marcados "FOTO PROVISÓRIA"
+- [x] Fotos reais da Dra. e da clínica (Drive) + logo oficial
+- [ ] Foto para o "mapa do rosto" (seção Tecnologia): um rosto em close, com autorização
 - [ ] Preencher COREN, CRBM, formas de pagamento e nº de atendimentos
 - [ ] Depoimentos reais, com autorização escrita
 - [ ] Revisão dos textos técnicos do Endolaser pela Dra.
