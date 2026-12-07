@@ -426,6 +426,52 @@ h1 em, h2 em, h3 em{font-style:italic; color:var(--gold-dark)}
   *{transition-duration:.01ms !important; animation-duration:.01ms !important}
 }
 
+
+/* ===== Endolaser: ilustração ===== */
+.endo-visual{position:relative; aspect-ratio:1/1.04; border-radius:var(--radius); background:linear-gradient(160deg,#1B2B4E 0%,#101B33 100%); border:1px solid rgba(214,184,135,.22); overflow:hidden}
+.endo-svg{position:absolute; inset:0; width:100%; height:100%}
+.endo-svg .ring{fill:none; stroke:rgba(214,184,135,.22); stroke-width:1; transform-origin:250px 250px; animation:ringPulse 6s ease-in-out infinite}
+.endo-svg .ring:nth-of-type(2){animation-delay:-2s} .endo-svg .ring:nth-of-type(3){animation-delay:-4s}
+@keyframes ringPulse{0%,100%{transform:scale(1); opacity:.9} 50%{transform:scale(1.04); opacity:.45}}
+.endo-svg .contour-before{fill:none; stroke:rgba(246,239,228,.35); stroke-width:1.5; stroke-dasharray:4 7}
+.endo-svg .contour{fill:none; stroke:url(#endoGold); stroke-width:3; stroke-linecap:round; stroke-dasharray:640; stroke-dashoffset:640; transition:stroke-dashoffset 2.4s cubic-bezier(.6,0,.2,1) .3s}
+.endo-svg .beam{stroke:rgba(230,204,156,.5); stroke-width:1; stroke-dasharray:2 6}
+.endo-svg .spark{fill:#F3DFB5; filter:drop-shadow(0 0 6px #E6CC9C)}
+.endo-svg .endo-cap{fill:var(--gold-light); font:600 11px var(--sans); letter-spacing:.32em}
+.endo-visual.in-view .contour{stroke-dashoffset:0}
+.endo-tag{position:absolute; z-index:2; backdrop-filter:blur(6px); background:rgba(14,24,48,.45)}
+.endo-tag.pill--gold{background:var(--gold)}
+.endo-tag.t1{top:12%; left:7%} .endo-tag.t2{top:44%; right:6%} .endo-tag.t3{bottom:20%; left:9%}
+
+/* ===== Movimento no scroll ===== */
+.scroll-progress{position:fixed; top:0; left:0; right:0; height:2px; z-index:90; transform-origin:0 50%; transform:scaleX(var(--p,0)); background:linear-gradient(90deg,var(--gold-dark),var(--gold-light)); pointer-events:none}
+.js .reveal[data-anim="left"]{transform:translateX(-56px)}
+.js .reveal[data-anim="right"]{transform:translateX(56px)}
+.js .reveal[data-anim="zoom"]{transform:scale(.93)}
+.js .reveal.in{transform:none}
+/* fotos: máscara que se abre + leve zoom out + parallax */
+.js .photo{clip-path:inset(10% 10% 10% 10% round var(--radius)); transition:clip-path 1.5s cubic-bezier(.2,.7,.2,1)}
+.js .photo.ph--arch{clip-path:inset(10% 10% 10% 10% round 999px 999px var(--radius) var(--radius))}
+.js .photo.in-view{clip-path:inset(0 0 0 0 round var(--radius))}
+.js .photo.ph--arch.in-view{clip-path:inset(0 0 0 0 round 999px 999px var(--radius) var(--radius))}
+.photo img{scale:1.16; translate:0 var(--py,0px); transition:scale 1.8s cubic-bezier(.2,.7,.2,1); will-change:translate}
+.photo.in-view img{scale:1.07}
+.face .photo img{scale:1.0}
+.face .photo.in-view img{scale:1.0; translate:0 0}
+/* linha do "Como funciona" que se desenha */
+.steps{position:relative}
+.steps::after{content:''; position:absolute; top:-1px; left:0; right:0; height:1px; background:var(--gold); transform:scaleX(0); transform-origin:0 50%; transition:transform 1.8s cubic-bezier(.6,0,.2,1)}
+.steps.in-view::after{transform:scaleX(1)}
+.endo-bg-word{translate:var(--wx,0px) 0}
+.hero-orbit{rotate:var(--ro,0deg)}
+@media (prefers-reduced-motion: reduce){
+  .js .photo, .js .photo.ph--arch{clip-path:none !important}
+  .photo img{scale:1 !important; translate:none !important}
+  .endo-svg .contour{stroke-dashoffset:0}
+  .endo-svg .spark{display:none}
+  .scroll-progress{display:none}
+}
+
 /* Responsivo */
 @media (max-width: 1024px){
   .cards{grid-template-columns:1fr 1fr}
@@ -471,6 +517,7 @@ h1 em, h2 em, h3 em{font-style:italic; color:var(--gold-dark)}
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!--HEADER-->
+<div class="scroll-progress" aria-hidden="true"></div>
 <div class="topline micro">
   <div class="wrap">
     <span>Seg–Qui 8h–20h · Sex 8h–18h · Sáb 8h–12h</span>
@@ -515,7 +562,7 @@ h1 em, h2 em, h3 em{font-style:italic; color:var(--gold-dark)}
         </div>
         <div class="hero-note reveal d3"><span>Resultado natural</span><span>Protocolos personalizados</span><span>Lagoa Santa – MG</span></div>
       </div>
-      <div class="hero-media reveal d2">
+      <div class="hero-media reveal d2" data-anim="right">
         <div class="hero-orbit" aria-hidden="true"></div>
         <div class="photo ph--arch brk"><img src="img/dra-gessica-carneiro.jpg" alt="Dra. Géssica Carneiro, enfermeira e biomédica, especialista em estética avançada em Lagoa Santa" width="864" height="1080" fetchpriority="high"></div>
         <div class="hero-badge glass">
@@ -531,7 +578,7 @@ h1 em, h2 em, h3 em{font-style:italic; color:var(--gold-dark)}
 <section class="authority on-navy" aria-label="Diferenciais">
   <div class="wrap">
     <div class="auth-item reveal"><b>Dupla formação</b><span>Enfermagem + Biomedicina</span></div>
-    <div class="auth-item reveal d1"><b>+8,5 mil</b><span>seguidoras no Instagram</span></div>
+    <div class="auth-item reveal d1"><b data-count="8.5" data-prefix="+" data-suffix=" mil" data-decimals="1">+8,5 mil</b><span>seguidoras no Instagram</span></div>
     <div class="auth-item reveal d2"><b>Tecnologia</b><span>Endolaser, Lavieen e Ultrassom Microfocado</span></div>
     <div class="auth-item reveal d3"><b>[+X mil]</b><span>atendimentos realizados [PREENCHER]</span></div>
   </div>
@@ -540,7 +587,7 @@ h1 em, h2 em, h3 em{font-style:italic; color:var(--gold-dark)}
 <!-- ===================== SOBRE ===================== -->
 <section class="sec" id="sobre">
   <div class="wrap about-grid">
-    <div class="about-media reveal">
+    <div class="about-media reveal" data-anim="left">
       <div class="photo brk about-main"><img src="img/dra-gessica-sobre.jpg" alt="Dra. Géssica Carneiro, enfermeira e biomédica" width="900" height="1125" loading="lazy"></div>
       <div class="photo small"><img src="img/clinica-letreiro.jpg" alt="Letreiro dourado da clínica Géssica Carneiro Estética Avançada" width="600" height="600" loading="lazy"></div>
     </div>
@@ -574,8 +621,25 @@ h1 em, h2 em, h3 em{font-style:italic; color:var(--gold-dark)}
         <a class="link-arrow" href="endolaser.html">Ver o protocolo completo →</a>
       </div>
     </div>
-    <div class="reveal d2">
-      <div class="photo brk endo-photo"><img src="img/dra-gessica-endolaser.jpg" alt="Dra. Géssica Carneiro, especialista em Endolaser em Lagoa Santa" width="1000" height="1050" loading="lazy"></div>
+    <div class="endo-visual brk reveal" data-anim="right" aria-hidden="true">
+      <svg class="endo-svg" viewBox="0 0 500 520">
+        <defs>
+          <radialGradient id="endoGlow" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#2F4270"/><stop offset="1" stop-color="#16233F" stop-opacity="0"/></radialGradient>
+          <linearGradient id="endoGold" x1="0" x2="1"><stop offset="0" stop-color="#8C6A36"/><stop offset=".5" stop-color="#E6CC9C"/><stop offset="1" stop-color="#8C6A36"/></linearGradient>
+        </defs>
+        <circle cx="250" cy="250" r="240" fill="url(#endoGlow)"/>
+        <circle class="ring" cx="250" cy="250" r="205"/>
+        <circle class="ring" cx="250" cy="250" r="155"/>
+        <circle class="ring" cx="250" cy="250" r="105"/>
+        <path class="contour-before" d="M112 150 C 122 285, 172 380, 250 420 C 328 380, 378 285, 388 150"/>
+        <path id="endoJaw" class="contour" d="M122 140 C 134 262, 176 342, 250 372 C 324 342, 366 262, 378 140"/>
+        <line class="beam" x1="250" y1="40" x2="250" y2="372"/>
+        <circle class="spark" r="5"><animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"><mpath href="#endoJaw"/></animateMotion></circle>
+        <text x="250" y="470" text-anchor="middle" class="endo-cap">CONTORNO DEFINIDO</text>
+      </svg>
+      <span class="pill pill--line endo-tag t1">Sem cortes</span>
+      <span class="pill pill--line endo-tag t2">Estímulo de colágeno</span>
+      <span class="pill pill--gold endo-tag t3">Retorno rápido</span>
     </div>
   </div>
 </section>
@@ -686,7 +750,7 @@ h1 em, h2 em, h3 em{font-style:italic; color:var(--gold-dark)}
 <!-- ===================== TECNOLOGIA / MAPA DO ROSTO ===================== -->
 <section class="sec" style="background:var(--cream-2)" id="tecnologia">
   <div class="wrap tech-grid">
-    <div class="face reveal">
+    <div class="face reveal" data-anim="left">
       <div class="photo brk face-photo"><img src="img/rosto-mapa.jpg" alt="Mapa das áreas do rosto e as tecnologias indicadas para cada uma" width="1024" height="1280" loading="lazy"></div>
       <!-- Cada etiqueta aponta para um ponto exato do rosto (--x / --y em % da imagem) -->
       <div class="callout to-right" style="--x:57%; --y:24%"><span class="dot"></span><span class="line"></span><span class="pill">Testa · Botox</span></div>
@@ -781,7 +845,7 @@ h1 em, h2 em, h3 em{font-style:italic; color:var(--gold-dark)}
 <!-- ===================== VALE-PRESENTE ===================== -->
 <section class="sec on-navy" id="vale-presente">
   <div class="wrap gift-grid">
-    <div class="reveal" style="position:relative">
+    <div class="reveal" data-anim="zoom" style="position:relative">
       <div class="giftcard">
         <div class="gift-back" aria-hidden="true"></div>
         <div class="top"><span class="micro" style="color:var(--gold-dark)">Vale-presente</span><span class="ribbon">✦</span></div>
@@ -824,7 +888,7 @@ h1 em, h2 em, h3 em{font-style:italic; color:var(--gold-dark)}
       <div><span class="eyebrow reveal">A clínica</span><h2 class="reveal d1">Um espaço pensado para você <em>desacelerar</em>.</h2></div>
       <p class="lead reveal d2">Mármore, luz suave e vista para a Lagoa: cada detalhe da clínica foi criado para o seu conforto.</p>
     </div>
-    <div class="gallery reveal">
+    <div class="gallery reveal" data-anim="zoom">
       <div class="photo g1 brk"><img src="img/clinica-recepcao.jpg" alt="Recepção da clínica com mármore, painel marinho e letreiro dourado" width="900" height="1200" loading="lazy"></div>
       <div class="photo g2"><img src="img/clinica-espera.jpg" alt="Sala de espera com jardim vertical e acesso à sala de procedimentos" width="800" height="1067" loading="lazy"></div>
       <div class="photo g3"><img src="img/clinica-sala.jpg" alt="Sala de procedimentos com iluminação suave" width="800" height="1067" loading="lazy"></div>
@@ -860,7 +924,7 @@ h1 em, h2 em, h3 em{font-style:italic; color:var(--gold-dark)}
     <span class="eyebrow reveal">Visite a clínica</span>
     <h2 class="reveal d1" style="margin-bottom:40px">Estamos em <em>Lagoa Santa</em>.</h2>
     <div class="loc-grid">
-      <div class="loc-info on-navy reveal">
+      <div class="loc-info on-navy reveal" data-anim="left">
         <span class="micro" style="color:var(--gold-light)">Endereço</span>
         <address>Av. Prefeito João Daher, 1233<br>Lundcéia · Lagoa Santa – MG<br>CEP 33239-050</address>
         <table class="hours" aria-label="Horário de atendimento">
@@ -876,7 +940,7 @@ h1 em, h2 em, h3 em{font-style:italic; color:var(--gold-dark)}
           <a class="btn btn-ghost js-track" id="ig-localizacao-geral" data-evento="clique_instagram" data-procedimento="geral" data-posicao="localizacao" data-texto="Instagram" href="https://www.instagram.com/dragessicacarneiroestetica/" target="_blank" rel="noopener">Instagram</a>
         </div>
       </div>
-      <div class="map reveal d1">
+      <div class="map reveal d1" data-anim="right">
         <iframe title="Mapa: clínica Dra. Géssica Carneiro em Lagoa Santa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Av.+Prefeito+Jo%C3%A3o+Daher,+1233,+Lagoa+Santa+-+MG,+33239-050&amp;output=embed"></iframe>
       </div>
     </div>
@@ -1133,6 +1197,76 @@ var GC_CONFIG = {
       banner.classList.remove('show');
     });
   });
+
+
+  /* ---------- Movimento no scroll ---------- */
+  var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Entrada em cascata nos grupos de cards
+  ['.cards','.steps','.quotes','.benefits','.tech-list','.creds','.areas','.timeline','.clubs','.faq'].forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (g) {
+      Array.prototype.forEach.call(g.querySelectorAll(':scope > .reveal'), function (el, i) {
+        el.style.transitionDelay = (i * 0.09) + 's';
+      });
+    });
+  });
+
+  // Fotos, ilustração e linha: marcam "in-view" ao aparecer
+  if ('IntersectionObserver' in window) {
+    var ioView2 = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in-view'); ioView2.unobserve(en.target); } });
+    }, { threshold: 0.18 });
+    document.querySelectorAll('.photo, .endo-visual, .steps').forEach(function (el) { ioView2.observe(el); });
+  } else {
+    document.querySelectorAll('.photo, .endo-visual, .steps').forEach(function (el) { el.classList.add('in-view'); });
+  }
+
+  // Contadores (ex.: +8,5 mil)
+  function contar(el) {
+    var alvo = parseFloat(el.dataset.count), dec = parseInt(el.dataset.decimals || '0', 10);
+    var pre = el.dataset.prefix || '', suf = el.dataset.suffix || '', t0 = null, dur = 1600;
+    function passo(t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / dur), v = alvo * (1 - Math.pow(1 - k, 3));
+      el.textContent = pre + v.toFixed(dec).replace('.', ',') + suf;
+      if (k < 1) requestAnimationFrame(passo);
+    }
+    requestAnimationFrame(passo);
+  }
+  if (!reduz && 'IntersectionObserver' in window) {
+    var ioCount = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { contar(en.target); ioCount.unobserve(en.target); } });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('[data-count]').forEach(function (el) { ioCount.observe(el); });
+  }
+
+  // Parallax + barra de progresso (um único rAF por frame)
+  var fotos = Array.prototype.slice.call(document.querySelectorAll('.photo:not(.face-photo) img'));
+  var palavra = document.querySelector('.endo-bg-word');
+  var orbita = document.querySelector('.hero-orbit');
+  var barra = document.querySelector('.scroll-progress');
+  var pendente = false;
+  function quadro() {
+    pendente = false;
+    var vh = window.innerHeight, de = document.documentElement;
+    if (barra) barra.style.setProperty('--p', (de.scrollTop / Math.max(1, de.scrollHeight - vh)).toFixed(4));
+    if (reduz) return;
+    fotos.forEach(function (img) {
+      var r = img.parentNode.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      var k = ((r.top + r.height / 2) - vh / 2) / vh; // -1..1
+      img.style.setProperty('--py', (k * -28).toFixed(1) + 'px');
+    });
+    if (palavra) {
+      var rp = palavra.parentNode.getBoundingClientRect();
+      if (rp.bottom > 0 && rp.top < vh) palavra.style.setProperty('--wx', ((rp.top / vh) * 120).toFixed(1) + 'px');
+    }
+    if (orbita) orbita.style.setProperty('--ro', (window.scrollY * 0.08).toFixed(1) + 'deg');
+  }
+  function pedir() { if (!pendente) { pendente = true; requestAnimationFrame(quadro); } }
+  window.addEventListener('scroll', pedir, { passive: true });
+  window.addEventListener('resize', pedir);
+  quadro();
 
   // Ano automático no rodapé
   document.querySelectorAll('[data-ano]').forEach(function (s) { s.textContent = new Date().getFullYear(); });
